@@ -1,14 +1,16 @@
+use std::path::PathBuf;
+
 use mlua::{Error, Lua, MultiValue, Result, Table, Value};
 
-use super::{report_table, string};
+use super::{job, report_value, string};
 
 pub(super) fn module(lua: &Lua) -> Result<Table> {
     let module = lua.create_table()?;
-    module.set("glb", lua.create_function(glb)?)?;
+    module.set("glb", job::wrap(lua, glb)?)?;
     Ok(module)
 }
 
-fn glb(lua: &Lua, mut args: MultiValue) -> Result<Table> {
+fn glb(lua: &Lua, mut args: MultiValue) -> Result<Value> {
     let [Value::Table(options)] = args.make_contiguous() else {
         return Err(Error::runtime("Expected one Blender GLB options table"));
     };
@@ -28,12 +30,11 @@ fn glb(lua: &Lua, mut args: MultiValue) -> Result<Table> {
         }
     }
 
-    let blend = blend.ok_or_else(|| Error::runtime("Missing GLB option blend"))?;
+    let blend = PathBuf::from(blend.ok_or_else(|| Error::runtime("Missing GLB option blend"))?);
     let object = object.ok_or_else(|| Error::runtime("Missing GLB option object"))?;
-    let output = output.ok_or_else(|| Error::runtime("Missing GLB option output"))?;
+    let output = PathBuf::from(output.ok_or_else(|| Error::runtime("Missing GLB option output"))?);
 
-    let report = asset_pipeline::blender::export_glb(blend.as_ref(), &object, output.as_ref())
-        .map_err(|error| Error::runtime(format!("{error:#}")))?;
-
-    report_table(lua, report)
+    job::spawn(lua, report_value, move || {
+        asset_pipeline::blender::export_glb(&blend, &object, &output)
+    })
 }

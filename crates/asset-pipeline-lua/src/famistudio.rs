@@ -1,16 +1,36 @@
+use std::path::PathBuf;
+
 use asset_pipeline::famistudio;
 use mlua::{Error, Lua, MultiValue, Result, Table, Value};
 
-use super::{report_table, string};
+use super::{job, report_value, string};
 
 pub(super) fn module(lua: &Lua) -> Result<Table> {
     let module = lua.create_table()?;
-    module.set("inspect", lua.create_function(inspect)?)?;
-    module.set("export", lua.create_function(export)?)?;
+    module.set("inspect", job::wrap(lua, inspect)?)?;
+    module.set("export", job::wrap(lua, export)?)?;
     Ok(module)
 }
 
-fn inspect(lua: &Lua, mut args: MultiValue) -> Result<Table> {
+fn project_value(lua: &Lua, metadata: famistudio::Project) -> Result<Value> {
+    let songs = lua.create_table()?;
+    for song in metadata.songs {
+        let entry = lua.create_table()?;
+        entry.set("index", song.index)?;
+        entry.set("name", song.name)?;
+        entry.set("length_patterns", song.length_patterns)?;
+        entry.set("loop_point", song.loop_point)?;
+        songs.push(entry)?;
+    }
+
+    let result = lua.create_table()?;
+    result.set("name", metadata.name)?;
+    result.set("songs", songs)?;
+    result.set("instruments", metadata.instruments)?;
+    Ok(Value::Table(result))
+}
+
+fn inspect(lua: &Lua, mut args: MultiValue) -> Result<Value> {
     let [Value::Table(options)] = args.make_contiguous() else {
         return Err(Error::runtime(
             "Expected one famistudio.inspect options table",
@@ -31,29 +51,14 @@ fn inspect(lua: &Lua, mut args: MultiValue) -> Result<Table> {
         }
     }
 
-    let project =
-        project.ok_or_else(|| Error::runtime("Missing famistudio.inspect option project"))?;
-    let metadata = famistudio::inspect(project.as_ref())
-        .map_err(|error| Error::runtime(format!("{error:#}")))?;
+    let project = PathBuf::from(
+        project.ok_or_else(|| Error::runtime("Missing famistudio.inspect option project"))?,
+    );
 
-    let songs = lua.create_table()?;
-    for song in metadata.songs {
-        let entry = lua.create_table()?;
-        entry.set("index", song.index)?;
-        entry.set("name", song.name)?;
-        entry.set("length_patterns", song.length_patterns)?;
-        entry.set("loop_point", song.loop_point)?;
-        songs.push(entry)?;
-    }
-
-    let result = lua.create_table()?;
-    result.set("name", metadata.name)?;
-    result.set("songs", songs)?;
-    result.set("instruments", metadata.instruments)?;
-    Ok(result)
+    job::spawn(lua, project_value, move || famistudio::inspect(&project))
 }
 
-fn export(lua: &Lua, mut args: MultiValue) -> Result<Table> {
+fn export(lua: &Lua, mut args: MultiValue) -> Result<Value> {
     let [Value::Table(options)] = args.make_contiguous() else {
         return Err(Error::runtime(
             "Expected one famistudio.export options table",
@@ -86,24 +91,19 @@ fn export(lua: &Lua, mut args: MultiValue) -> Result<Table> {
         }
     }
 
-    let project =
-        project.ok_or_else(|| Error::runtime("Missing famistudio.export option project"))?;
+    let project = PathBuf::from(
+        project.ok_or_else(|| Error::runtime("Missing famistudio.export option project"))?,
+    );
     let song = song.ok_or_else(|| Error::runtime("Missing famistudio.export option song"))?;
-    let output = output.ok_or_else(|| Error::runtime("Missing famistudio.export option output"))?;
+    let output = PathBuf::from(
+        output.ok_or_else(|| Error::runtime("Missing famistudio.export option output"))?,
+    );
+    let intro = intro.map(PathBuf::from);
 
-    let report = match intro {
-        Some(path) => famistudio::export_song_with_intro(
-            project.as_ref(),
-            song,
-            output.as_ref(),
-            path.as_ref(),
-            &audio,
-        ),
-        None => famistudio::export_song(project.as_ref(), song, output.as_ref(), &audio),
-    }
-    .map_err(|error| Error::runtime(format!("{error:#}")))?;
-
-    report_table(lua, report)
+    job::spawn(lua, report_value, move || match intro {
+        Some(path) => famistudio::export_song_with_intro(&project, song, &output, &path, &audio),
+        None => famistudio::export_song(&project, song, &output, &audio),
+    })
 }
 
 fn integer<T: TryFrom<i64>>(value: Value, field: &str) -> Result<T> {

@@ -1,27 +1,30 @@
 #![cfg(any(target_os = "linux", target_os = "macos"))]
 
 mod blender;
+mod famistudio;
+mod glsl;
+mod job;
 
 use std::path::PathBuf;
 
 use asset_pipeline::aseprite;
 use mlua::{Error, Lua, MultiValue, Result, Table, Value};
 
-mod famistudio;
-
 #[mlua::lua_module]
 fn assets(lua: &Lua) -> Result<Table> {
     let module = lua.create_table()?;
     module.set("blender", blender::module(lua)?)?;
+
     let sprites = lua.create_table()?;
-    sprites.set("atlas", lua.create_function(atlas)?)?;
-    module.set("famistudio", famistudio::module(lua)?)?;
+    sprites.set("atlas", job::wrap(lua, atlas)?)?;
     module.set("aseprite", sprites)?;
+
+    module.set("famistudio", famistudio::module(lua)?)?;
     module.set("glsl", glsl::module(lua)?)?;
     Ok(module)
 }
 
-fn atlas(lua: &Lua, mut args: MultiValue) -> Result<Table> {
+fn atlas(lua: &Lua, mut args: MultiValue) -> Result<Value> {
     let [Value::Table(options)] = args.make_contiguous() else {
         return Err(Error::runtime("Expected one atlas options table"));
     };
@@ -46,14 +49,16 @@ fn atlas(lua: &Lua, mut args: MultiValue) -> Result<Table> {
     }
 
     let files = files.ok_or_else(|| Error::runtime("Missing atlas option files"))?;
-    let png = png.ok_or_else(|| Error::runtime("Missing atlas option png"))?;
-    let json = json.ok_or_else(|| Error::runtime("Missing atlas option json"))?;
+    let png = PathBuf::from(png.ok_or_else(|| Error::runtime("Missing atlas option png"))?);
+    let json = PathBuf::from(json.ok_or_else(|| Error::runtime("Missing atlas option json"))?);
 
-    let report =
-        aseprite::export_atlas_with_options(&files, png.as_ref(), json.as_ref(), &selection)
-            .map_err(|error| Error::runtime(format!("{error:#}")))?;
+    job::spawn(lua, report_value, move || {
+        aseprite::export_atlas_with_options(&files, &png, &json, &selection)
+    })
+}
 
-    report_table(lua, report)
+fn report_value(lua: &Lua, report: asset_pipeline::Report) -> Result<Value> {
+    Ok(Value::Table(report_table(lua, report)?))
 }
 
 fn report_table(lua: &Lua, report: asset_pipeline::Report) -> Result<Table> {
@@ -118,5 +123,3 @@ fn input_files(value: Value) -> Result<Vec<PathBuf>> {
 
     Ok(files)
 }
-
-mod glsl;

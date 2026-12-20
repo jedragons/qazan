@@ -1,15 +1,17 @@
+use std::path::PathBuf;
+
 use asset_pipeline::glsl::{self, ShaderStage, ValidateOptions};
 use mlua::{Error, Lua, MultiValue, Result, Table, Value};
 
-use super::{report_table, string};
+use super::{job, report_value, string};
 
 pub(super) fn module(lua: &Lua) -> Result<Table> {
     let shaders = lua.create_table()?;
-    shaders.set("validate", lua.create_function(validate)?)?;
+    shaders.set("validate", job::wrap(lua, validate)?)?;
     Ok(shaders)
 }
 
-fn validate(lua: &Lua, mut args: MultiValue) -> Result<Table> {
+fn validate(lua: &Lua, mut args: MultiValue) -> Result<Value> {
     let [Value::Table(options)] = args.make_contiguous() else {
         return Err(Error::runtime("Expected one GLSL options table"));
     };
@@ -33,8 +35,8 @@ fn validate(lua: &Lua, mut args: MultiValue) -> Result<Table> {
         }
     }
 
-    let source = source.ok_or_else(|| Error::runtime("Missing GLSL option source"))?;
-    let output = output.ok_or_else(|| Error::runtime("Missing GLSL option output"))?;
+    let source = PathBuf::from(source.ok_or_else(|| Error::runtime("Missing GLSL option source"))?);
+    let output = PathBuf::from(output.ok_or_else(|| Error::runtime("Missing GLSL option output"))?);
     let stage = match stage.as_deref() {
         Some("vertex") => ShaderStage::Vertex,
         Some("fragment") => ShaderStage::Fragment,
@@ -46,10 +48,10 @@ fn validate(lua: &Lua, mut args: MultiValue) -> Result<Table> {
         defines,
         depfile,
     };
-    let report = glsl::validate(source.as_ref(), output.as_ref(), &options)
-        .map_err(|error| Error::runtime(format!("{error:#}")))?;
 
-    report_table(lua, report)
+    job::spawn(lua, report_value, move || {
+        glsl::validate(&source, &output, &options)
+    })
 }
 
 fn parse_defines(value: Value) -> Result<Vec<String>> {
