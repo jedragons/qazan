@@ -16,6 +16,14 @@ Baursak runs the cached task in `baursak/native/build.lua` before loading
 `baursak/native/assets.so`. The module uses the host's Lua 5.5 runtime.
 A separate Lua installation is only needed to run standalone scripts.
 
+### LuaLS definitions
+
+Run `bk --definitions` from the workspace root with a version of Baursak
+that builds native modules during definition generation. It uses the cached
+build above, then writes Baursak's API to `meta/baursak.lua` and the types for
+`require("assets")` to `meta/native/assets.lua`. Run the command again after
+changing the bindings.
+
 ### Blender GLB
 
 With `blender` on PATH, export one named mesh from the active scene of a

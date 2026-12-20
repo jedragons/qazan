@@ -13,6 +13,10 @@ use mlua::{Error, Lua, MultiValue, Result, Table, Value};
 #[mlua::lua_module]
 fn assets(lua: &Lua) -> Result<Table> {
     let module = lua.create_table()?;
+    module.set(
+        "baursak_meta",
+        lua.create_function(|_, ()| Ok(include_str!("assets.lua.in")))?,
+    )?;
     module.set("blender", blender::module(lua)?)?;
 
     let sprites = lua.create_table()?;
