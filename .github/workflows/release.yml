@@ -67,7 +67,7 @@ jobs:
             asset: linux-arm64
             archive: tar.gz
           - name: macOS ARM64
-            os: macos-latest
+            os: macos-15
             asset: macos-arm64
             archive: tar.gz
           - name: Windows x64
