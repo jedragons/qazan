@@ -1,0 +1,21 @@
+[package]
+name = "qazan-aseprite"
+description = "Aseprite sprite rendering and texture atlas exporter for Qazan"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords = ["gamedev", "assets", "aseprite", "atlas", "sprites"]
+categories = ["game-development", "multimedia::images"]
+
+[dependencies]
+anyhow.workspace = true
+aseprite-io = { workspace = true, features = ["tiny-skia"] }
+qazan-core.workspace = true
+resvg.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

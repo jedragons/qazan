@@ -1,4 +1,4 @@
-local assets = require("assets")
+local qazan = require("qazan")
 
 local function show_report(result)
     for _, warning in ipairs(result.warnings) do
@@ -12,7 +12,7 @@ end
 task("shader", {
     args = { "source", "stage", "output", { name = "depfile", optional = true } },
     run = function(args)
-        show_report(assets.glsl.validate {
+        show_report(qazan.glsl.validate {
             source = args.source,
             stage = args.stage,
             output = args.output,
@@ -24,7 +24,7 @@ task("shader", {
 task("atlas", {
     args = { "source", "png", "json" },
     run = function(args)
-        show_report(assets.aseprite.atlas {
+        show_report(qazan.aseprite.atlas {
             files = { args.source },
             png = args.png,
             json = args.json,

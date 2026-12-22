@@ -1,0 +1,18 @@
+[package]
+name = "qazan"
+description = "Game asset processing pipeline for sprites, models, audio, shaders, and icons"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords = ["gamedev", "assets", "pipeline", "aseprite", "glsl"]
+categories = ["game-development", "multimedia"]
+
+[dependencies]
+qazan-aseprite.workspace = true
+qazan-blender.workspace = true
+qazan-core.workspace = true
+qazan-famistudio.workspace = true
+qazan-glsl.workspace = true
+qazan-icons.workspace = true

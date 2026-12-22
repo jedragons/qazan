@@ -1,0 +1,15 @@
+[package]
+name = "qazan-icons"
+description = "Multi-platform launcher icon generator from SVG artwork for Qazan"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords = ["gamedev", "assets", "icons", "svg"]
+categories = ["game-development", "multimedia::images"]
+
+[dependencies]
+anyhow.workspace = true
+qazan-core.workspace = true
+resvg.workspace = true

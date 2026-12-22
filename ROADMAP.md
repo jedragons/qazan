@@ -1,6 +1,6 @@
-# Asset Pipeline roadmap
+# Qazan roadmap
 
-Asset Pipeline turns game sources into runtime assets and platform packages.
+Qazan turns game sources into runtime assets and platform packages.
 Baursak watches files, decides when to rebuild and notifies the running game.
 An explicit pipeline build runs once and exits. The Rust library, CLI and
 native Lua module should expose the same operations.
@@ -50,7 +50,7 @@ Editing a sprite, song or shader should update the game without resetting it.
 ### 4. Native Lua bindings
 
 - [ ] Expose the Rust operations through a Lua 5.5 module loaded with
-      `require("assets")`. Accept Lua options tables and return output paths
+      `require("qazan")`. Accept Lua options tables and return output paths
       and metadata. Surface export errors as Lua errors.
 - [ ] Provide a Baursak example with one cached task returned by
       `baursak/native/build.lua` and separate sprite, music and shader tasks.
@@ -72,7 +72,7 @@ Editing a sprite, song or shader should update the game without resetting it.
 - [ ] Export one named object from a `.blend` file to a single GLB file.
 
 ```sh
-asset-pipeline blender glb star-skiff.blend \
+qazan blender glb star-skiff.blend \
   --object "Kestrel • 07" \
   --output ship.glb
 ```

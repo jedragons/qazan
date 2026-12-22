@@ -1,0 +1,19 @@
+[package]
+name = "qazan-lua"
+description = "Native Lua 5.5 module for the Qazan game asset pipeline"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords = ["gamedev", "assets", "lua", "pipeline"]
+categories = ["game-development", "multimedia"]
+
+[lib]
+name = "qazan"
+test = false
+doctest = false
+
+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
+qazan.workspace = true
+mlua = { version = "0.12.3", features = ["lua55", "module"] }

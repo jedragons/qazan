@@ -1,0 +1,20 @@
+[package]
+name = "qazan-cli"
+description = "Command-line interface for the Qazan game asset pipeline"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords = ["gamedev", "assets", "pipeline", "cli"]
+categories = ["game-development", "command-line-utilities"]
+
+[[bin]]
+name = "qazan"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap = { workspace = true, features = ["derive"] }
+qazan.workspace = true
+serde_json.workspace = true

@@ -1,9 +1,0 @@
-[package]
-name = "asset-pipeline-icons"
-edition = "2024"
-version.workspace = true
-
-[dependencies]
-anyhow.workspace = true
-asset-pipeline-core.workspace = true
-resvg.workspace = true

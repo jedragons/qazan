@@ -1,0 +1,16 @@
+[package]
+name = "qazan-famistudio"
+description = "FamiStudio project inspector and audio exporter for Qazan"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords = ["gamedev", "assets", "famistudio", "audio", "chiptune"]
+categories = ["game-development", "multimedia::audio"]
+
+[dependencies]
+anyhow.workspace = true
+qazan-core.workspace = true
+serde = { workspace = true, features = ["derive"] }
+tempfile.workspace = true

@@ -1,8 +1,0 @@
-[package]
-name = "asset-pipeline-core"
-edition = "2024"
-version.workspace = true
-
-[dependencies]
-anyhow.workspace = true
-tempfile.workspace = true

@@ -1,32 +1,36 @@
 [workspace]
 resolver = "3"
 members = [
-    "crates/asset-pipeline",
-    "crates/asset-pipeline-aseprite",
-    "crates/asset-pipeline-cli",
-    "crates/asset-pipeline-blender",
-    "crates/asset-pipeline-core",
-    "crates/asset-pipeline-famistudio",
-    "crates/asset-pipeline-glsl",
-    "crates/asset-pipeline-icons",
-    "crates/asset-pipeline-lua",
+    "crates/qazan",
+    "crates/qazan-aseprite",
+    "crates/qazan-blender",
+    "crates/qazan-cli",
+    "crates/qazan-core",
+    "crates/qazan-famistudio",
+    "crates/qazan-glsl",
+    "crates/qazan-icons",
+    "crates/qazan-lua",
 ]
 
 [workspace.package]
 version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/jedragons/qazan"
+readme = "README.md"
 
 [workspace.dependencies]
-asset-pipeline = { path = "crates/asset-pipeline" }
-asset-pipeline-aseprite = { path = "crates/asset-pipeline-aseprite" }
-asset-pipeline-blender = { path = "crates/asset-pipeline-blender" }
-asset-pipeline-core = { path = "crates/asset-pipeline-core" }
-asset-pipeline-famistudio = { path = "crates/asset-pipeline-famistudio" }
-asset-pipeline-glsl = { path = "crates/asset-pipeline-glsl" }
-asset-pipeline-icons = { path = "crates/asset-pipeline-icons" }
+qazan = { version = "0.1.0", path = "crates/qazan" }
+qazan-aseprite = { version = "0.1.0", path = "crates/qazan-aseprite" }
+qazan-blender = { version = "0.1.0", path = "crates/qazan-blender" }
+qazan-core = { version = "0.1.0", path = "crates/qazan-core" }
+qazan-famistudio = { version = "0.1.0", path = "crates/qazan-famistudio" }
+qazan-glsl = { version = "0.1.0", path = "crates/qazan-glsl" }
+qazan-icons = { version = "0.1.0", path = "crates/qazan-icons" }
 anyhow = "1.0.104"
 aseprite-io = "0.2.0"
 clap = "4.6.4"
 resvg = "0.47.0"
-serde = "1.0.229"
+serde = "1.0.230"
 serde_json = "1.0.151"
 tempfile = "3.27.0"
