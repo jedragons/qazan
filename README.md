@@ -51,9 +51,10 @@ macOS.
 
 # Installation
 
-CLI:
+CLI (prebuilt binary via [cargo-binstall](https://github.com/cargo-bins/cargo-binstall), or from source):
 
 ```sh
+cargo binstall qazan-cli
 cargo install qazan-cli
 ```
 
