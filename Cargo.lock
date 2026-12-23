@@ -563,7 +563,7 @@ dependencies = [
 
 [[package]]
 name = "qazan"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "qazan-aseprite",
  "qazan-blender",
@@ -575,7 +575,7 @@ dependencies = [
 
 [[package]]
 name = "qazan-aseprite"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "aseprite-io",
@@ -588,7 +588,7 @@ dependencies = [
 
 [[package]]
 name = "qazan-blender"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "qazan-core",
@@ -598,7 +598,7 @@ dependencies = [
 
 [[package]]
 name = "qazan-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "clap",
@@ -608,7 +608,7 @@ dependencies = [
 
 [[package]]
 name = "qazan-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "tempfile",
@@ -616,7 +616,7 @@ dependencies = [
 
 [[package]]
 name = "qazan-famistudio"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "qazan-core",
@@ -626,7 +626,7 @@ dependencies = [
 
 [[package]]
 name = "qazan-glsl"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "qazan-core",
@@ -635,7 +635,7 @@ dependencies = [
 
 [[package]]
 name = "qazan-icons"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "qazan-core",
@@ -644,7 +644,7 @@ dependencies = [
 
 [[package]]
 name = "qazan-lua"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "mlua",
  "qazan",

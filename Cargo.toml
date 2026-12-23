@@ -13,20 +13,20 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/jedragons/qazan"
 readme = "README.md"
 
 [workspace.dependencies]
-qazan = { version = "0.1.0", path = "crates/qazan" }
-qazan-aseprite = { version = "0.1.0", path = "crates/qazan-aseprite" }
-qazan-blender = { version = "0.1.0", path = "crates/qazan-blender" }
-qazan-core = { version = "0.1.0", path = "crates/qazan-core" }
-qazan-famistudio = { version = "0.1.0", path = "crates/qazan-famistudio" }
-qazan-glsl = { version = "0.1.0", path = "crates/qazan-glsl" }
-qazan-icons = { version = "0.1.0", path = "crates/qazan-icons" }
+qazan = { version = "0.1.1", path = "crates/qazan" }
+qazan-aseprite = { version = "0.1.1", path = "crates/qazan-aseprite" }
+qazan-blender = { version = "0.1.1", path = "crates/qazan-blender" }
+qazan-core = { version = "0.1.1", path = "crates/qazan-core" }
+qazan-famistudio = { version = "0.1.1", path = "crates/qazan-famistudio" }
+qazan-glsl = { version = "0.1.1", path = "crates/qazan-glsl" }
+qazan-icons = { version = "0.1.1", path = "crates/qazan-icons" }
 anyhow = "1.0.104"
 aseprite-io = "0.2.0"
 clap = "4.6.4"
